@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Build a Bouquet | Blomming KY.</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav>
+  <h2>Blomming KY.</h2>
+  <ul>
+    <li><a href="home.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="pricing.html">Pricing</a></li> 
+    <li><a href="flowers.html">Flowers</a></li>
+  </ul>
+</nav>
+
+<div class="bouquet-header">
+  <h1>Build Your Custom Bouquet</h1>
+  <p>Select your favorite flowers and create the perfect arrangement</p>
+</div>
+
+<section class="bouquet-container">
+  
+  <div class="builder-section">
+    <h2>Select Flowers</h2>
+    
+    <div class="flower-selector">
+      <div class="selector-form">
+        <label>Choose Flower:</label>
+        <select id="flower">
+          <option value="">-- Select a flower --</option>
+          <option value="rose,20">Rose (R20)</option>
+          <option value="tulip,15">Tulip (R15)</option>
+          <option value="daisy,10">Daisy (R10)</option>
+          <option value="pansy,10">Pansy (R10)</option>
+          <option value="sunflower,20">Sunflower (R20)</option>
+          <option value="marigold,20">Marigold (R20)</option>
+          <option value="dahlia,20">Dahlia (R20)</option>
+          <option value="lily,15">Lily (R15)</option>
+          <option value="hydrangea,30">Hydrangea (R30)</option>
+          <option value="orchid,25">Orchid (R25)</option>
+        </select>
+
+        <label>Quantity:</label>
+        <input type="number" id="quantity" min="1" placeholder="Enter quantity">
+
+        <button onclick="addToFlowers()">Add to Bouquet</button>
+      </div>
+    </div>
+
+    <div class="add-ons">
+      <h3>Add-ons</h3>
+      <label>
+        <input type="checkbox" id="wrapping" onchange="updateTotal()"> Premium Wrapping (R25)
+      </label>
+      <label>
+        <input type="checkbox" id="ribbon" onchange="updateTotal()"> Decorative Ribbon (R15)
+      </label>
+      <label>
+        <input type="checkbox" id="card" onchange="updateTotal()"> Greeting Card (R10)
+      </label>
+    </div>
+  </div>
+
+  <div class="summary-section">
+    <h2>Your Bouquet</h2>
+    
+    <div id="selectedFlowers" class="flowers-list">
+      <p class="empty-message">No flowers added yet. Select flowers to get started!</p>
+    </div>
+
+    <div class="price-breakdown">
+      <div class="price-item">
+        <span>Flowers Total:</span>
+        <span id="flowersTotal">R0</span>
+      </div>
+      <div class="price-item" id="wrappingItem" style="display: none;">
+        <span>Wrapping:</span>
+        <span>R25</span>
+      </div>
+      <div class="price-item" id="ribbonItem" style="display: none;">
+        <span>Ribbon:</span>
+        <span>R15</span>
+      </div>
+      <div class="price-item" id="cardItem" style="display: none;">
+        <span>Greeting Card:</span>
+        <span>R10</span>
+      </div>
+      <div class="price-item total">
+        <span>Total Price:</span>
+        <span id="totalPrice">R0</span>
+      </div>
+    </div>
+
+    <button id="generateBtn" class="btn-primary" onclick="generateReceipt()" disabled>Generate Receipt</button>
+  </div>
+
+</section>
+
+<div id="receiptModal" class="modal" style="display: none;">
+  <div class="modal-content">
+    <span class="close" onclick="closeReceipt()">&times;</span>
+    <div id="receiptContent"></div>
+    <button class="btn-primary" onclick="printReceipt()">Print Receipt</button>
+    <button class="btn-secondary" onclick="closeReceipt()">Close</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
